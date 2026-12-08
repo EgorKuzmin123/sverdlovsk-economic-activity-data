@@ -1,0 +1,28 @@
+# Виртуальное окружение и Python-кэш
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Секреты и токены
+.env
+.hh_token.json
+nominatim_cache.json
+
+# Данные и результаты прогонов
+data/cache/
+data/raw/
+data/processed/
+output/
+logs/
+
+# Служебные файлы
+*.log
+.DS_Store
+Thumbs.db
+.test_runs/
+pip-*/
+
+# Внешняя ВКР используется только как локальный ориентир и не входит в проект
+docs/reference_vkr_belgorod_text.txt

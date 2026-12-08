@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Офлайн-фрагмент XML-дампа «Вакансии Уральского федерального округа»
+  (~331 МБ на портале; здесь — 13 вакансий). Структура повторяет реальный
+  снимок https://opendata.trudvsem.ru/7710538364-vacancy_8/data-20261016...xml.
+
+  Набор специально покрывает пограничные случаи:
+    * 1, 12, 13 — полный набор полей Свердловской области;
+    * 2 — нет <geo>, зарплата только строкой <salary>, нет salaryMin/salaryMax;
+    * 3 — зарплата «по договорённости», нет образования и <datePublished>;
+    * 4 — дубликат id вакансии 1 (должен быть отброшен);
+    * 5, 6, 7, 11 — вакансии чужих регионов (должны быть отфильтрованы);
+    * 8 — нет <stateRegionCode>, регион определяется по <region resource="...#6600000000000">;
+    * 9 — нет <vacancyName> (невалидная запись, должна быть пропущена);
+    * 10 — минимум полей: нет зарплат, координат, образования и отрасли;
+    * 13 — нет <fullCompanyName> (работодатель берётся из <company>), адрес без дома.
+-->
+<vacancies vocabulary="http://opendata.gosmonitor.ru/standard/3.0">
+
+  <!-- 1. Свердловская область, полный набор полей. -->
+  <vacancy typeof="JobPosting" about="https://opendata.trudvsem.ru/7710538364-vacancy/vacancy.xml#11111111-1111-1111-1111-111111111111">
+    <region rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-regions/regions.xml#6600000000000"></region>
+    <organization rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-organizations/organizations.xml#1026601213980"></organization>
+    <profession rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-professions/professions.xml#100722"></profession>
+    <federal_district rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-federal-districts/federal-districts.xml#5"></federal_district>
+    <id>11111111-1111-1111-1111-111111111111</id>
+    <stateRegionCode>6600000000000</stateRegionCode>
+    <vacancyName>Бункеровщик</vacancyName>
+    <workPlaces>4</workPlaces>
+    <scheduleType>Сменная работа</scheduleType>
+    <busyType>Полная занятость</busyType>
+    <status>Одобрено</status>
+    <codeProfession>100722</codeProfession>
+    <codeProfessionalSphere>Metallurgy</codeProfessionalSphere>
+    <professionalSphereName>Металлургия, металлообработка</professionalSphereName>
+    <vacancyAddress>Свердловская область, Город Красноуральск, Кирова улица, 2</vacancyAddress>
+    <vacancyAddressHouse>2</vacancyAddressHouse>
+    <vacancyAddressAdditionalInfo>Кирова 2</vacancyAddressAdditionalInfo>
+    <salary>от 70000</salary>
+    <salaryMin>70000</salaryMin>
+    <salaryMax>70500</salaryMax>
+    <experienceRequirements>0</experienceRequirements>
+    <changeTime>2026-03-04T10:18:22+0300</changeTime>
+    <fullCompanyName>АКЦИОНЕРНОЕ ОБЩЕСТВО "СВЯТОГОР"</fullCompanyName>
+    <datePublished>2026-08-06T13:38:27+0300</datePublished>
+    <regionName>Свердловская область</regionName>
+    <vacancyUrl>https://trudvsem.ru/vacancy/card/1026601213980/11111111-1111-1111-1111-111111111111</vacancyUrl>
+    <geo>
+      <latitude>58.349237</latitude>
+      <longitude>60.065834</longitude>
+    </geo>
+    <educationRequirements>
+      <educationType>Общее образование</educationType>
+    </educationRequirements>
+    <company>
+      <companyCode>1026601213980</companyCode>
+      <inn>6618000220</inn>
+    </company>
+  </vacancy>
+
+  <!-- 2. Свердловская область: нет <geo>, зарплата только строкой. -->
+  <vacancy typeof="JobPosting" about="https://opendata.trudvsem.ru/7710538364-vacancy/vacancy.xml#22222222-2222-2222-2222-222222222222">
+    <region rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-regions/regions.xml#6600000000000"></region>
+    <id>22222222-2222-2222-2222-222222222222</id>
+    <stateRegionCode>6600000000000</stateRegionCode>
+    <vacancyName>Фрезеровщик (фрезеровщик-универсал)</vacancyName>
+    <codeProfession>105280</codeProfession>
+    <codeProfessionalSphere>Transport</codeProfessionalSphere>
+    <professionalSphereName>Транспорт, автобизнес, логистика, склад, ВЭД</professionalSphereName>
+    <vacancyAddress>Свердловская область, Город Кушва, Вагонная улица, 1</vacancyAddress>
+    <vacancyAddressHouse>1</vacancyAddressHouse>
+    <salary>от 55000</salary>
+    <experienceRequirements>1</experienceRequirements>
+    <changeTime>2025-04-08T09:37:17+0300</changeTime>
+    <fullCompanyName>ООО «Вагонреммаш»</fullCompanyName>
+    <datePublished>2026-07-01T10:00:00+0300</datePublished>
+    <regionName>Свердловская область</regionName>
+    <vacancyUrl>https://trudvsem.ru/vacancy/card/10eb0960/22222222-2222-2222-2222-222222222222</vacancyUrl>
+    <educationRequirements>
+      <educationType>Среднее профессиональное образование</educationType>
+    </educationRequirements>
+  </vacancy>
+
+  <!-- 3. Свердловская область: зарплата «по договорённости», нет образования и datePublished. -->
+  <vacancy typeof="JobPosting" about="https://opendata.trudvsem.ru/7710538364-vacancy/vacancy.xml#33333333-3333-3333-3333-333333333333">
+    <region rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-regions/regions.xml#6600000000000"></region>
+    <id>33333333-3333-3333-3333-333333333333</id>
+    <stateRegionCode>6600000000000</stateRegionCode>
+    <vacancyName>Продавец-кассир</vacancyName>
+    <codeProfession>173499</codeProfession>
+    <codeProfessionalSphere>Trade</codeProfessionalSphere>
+    <professionalSphereName>Торговля, продажи, закупки</professionalSphereName>
+    <vacancyAddress>Свердловская область, город Екатеринбург, улица Ленина, 10</vacancyAddress>
+    <vacancyAddressHouse>10</vacancyAddressHouse>
+    <salary>по договорённости</salary>
+    <experienceRequirements></experienceRequirements>
+    <changeTime>2026-01-15T09:00:00+0300</changeTime>
+    <fullCompanyName>ООО «Пятёрочка»</fullCompanyName>
+    <regionName>Свердловская область</regionName>
+    <vacancyUrl>https://trudvsem.ru/vacancy/card/33333333/33333333-3333-3333-3333-333333333333</vacancyUrl>
+    <geo>
+      <latitude>56.8389</latitude>
+      <longitude>60.6057</longitude>
+    </geo>
+  </vacancy>
+
+  <!-- 4. Дубликат id вакансии 1: должен остаться только первый вариант. -->
+  <vacancy typeof="JobPosting" about="https://opendata.trudvsem.ru/7710538364-vacancy/vacancy.xml#11111111-1111-1111-1111-111111111111">
+    <region rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-regions/regions.xml#6600000000000"></region>
+    <id>11111111-1111-1111-1111-111111111111</id>
+    <stateRegionCode>6600000000000</stateRegionCode>
+    <vacancyName>Бункеровщик (дубль)</vacancyName>
+    <professionalSphereName>Металлургия, металлообработка</professionalSphereName>
+    <vacancyAddress>Свердловская область, Город Красноуральск, Кирова улица, 2</vacancyAddress>
+    <salaryMin>70000</salaryMin>
+    <salaryMax>70500</salaryMax>
+    <experienceRequirements>0</experienceRequirements>
+    <changeTime>2026-03-04T10:18:22+0300</changeTime>
+    <fullCompanyName>АКЦИОНЕРНОЕ ОБЩЕСТВО "СВЯТОГОР"</fullCompanyName>
+    <datePublished>2026-08-06T13:38:27+0300</datePublished>
+    <regionName>Свердловская область</regionName>
+  </vacancy>
+
+  <!-- 5. Чужой регион: Челябинская область. -->
+  <vacancy typeof="JobPosting" about="https://opendata.trudvsem.ru/7710538364-vacancy/vacancy.xml#55555555-5555-5555-5555-555555555555">
+    <region rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-regions/regions.xml#4500000000000"></region>
+    <id>55555555-5555-5555-5555-555555555555</id>
+    <stateRegionCode>4500000000000</stateRegionCode>
+    <vacancyName>Металлург</vacancyName>
+    <professionalSphereName>Металлургия, металлообработка</professionalSphereName>
+    <vacancyAddress>Челябинская область, город Магнитогорск, улица Кирова, 1</vacancyAddress>
+    <salaryMin>90000</salaryMin>
+    <experienceRequirements>5</experienceRequirements>
+    <fullCompanyName>ПАО «ММК»</fullCompanyName>
+    <regionName>Челябинская область</regionName>
+    <geo>
+      <latitude>53.4188</latitude>
+      <longitude>59.0471</longitude>
+    </geo>
+  </vacancy>
+
+  <!-- 6. Чужой регион: Тюменская область, без geo. -->
+  <vacancy typeof="JobPosting" about="https://opendata.trudvsem.ru/7710538364-vacancy/vacancy.xml#66666666-6666-6666-6666-666666666666">
+    <region rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-regions/regions.xml#7200000000000"></region>
+    <id>66666666-6666-6666-6666-666666666666</id>
+    <stateRegionCode>7200000000000</stateRegionCode>
+    <vacancyName>Оператор котельной</vacancyName>
+    <vacancyAddress>Тюменская область, город Тюмень, улица Республики, 1</vacancyAddress>
+    <salaryMin>40000</salaryMin>
+    <fullCompanyName>ООО «Тюменьэнерго»</fullCompanyName>
+    <regionName>Тюменская область</regionName>
+  </vacancy>
+
+  <!-- 7. Чужой регион: Курганская область. -->
+  <vacancy typeof="JobPosting" about="https://opendata.trudvsem.ru/7710538364-vacancy/vacancy.xml#77777777-7777-7777-7777-777777777777">
+    <region rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-regions/regions.xml#7400000000000"></region>
+    <id>77777777-7777-7777-7777-777777777777</id>
+    <stateRegionCode>7400000000000</stateRegionCode>
+    <vacancyName>Бухгалтер</vacancyName>
+    <professionalSphereName>Финансы, банки, страхование</professionalSphereName>
+    <vacancyAddress>Курганская область, город Курган, улица Ленина, 1</vacancyAddress>
+    <salaryMin>35000</salaryMin>
+    <salaryMax>40000</salaryMax>
+    <experienceRequirements>2</experienceRequirements>
+    <fullCompanyName>ООО «Курганмашзавод»</fullCompanyName>
+    <regionName>Курганская область</regionName>
+  </vacancy>
+
+  <!-- 8. Свердловская область: нет <stateRegionCode>, регион виден только в <region resource>. -->
+  <vacancy typeof="JobPosting" about="https://opendata.trudvsem.ru/7710538364-vacancy/vacancy.xml#88888888-8888-8888-8888-888888888888">
+    <region rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-regions/regions.xml#6600000000000"></region>
+    <id>88888888-8888-8888-8888-888888888888</id>
+    <vacancyName>Слесарь-ремонтник</vacancyName>
+    <codeProfession>100982</codeProfession>
+    <codeProfessionalSphere>Engineering</codeProfessionalSphere>
+    <professionalSphereName>Машиностроение</professionalSphereName>
+    <vacancyAddress>Свердловская область, город Нижний Тагил, улица Металлургов, 4</vacancyAddress>
+    <vacancyAddressHouse>4</vacancyAddressHouse>
+    <salaryMin>45000</salaryMin>
+    <salaryMax>50000</salaryMax>
+    <experienceRequirements>3</experienceRequirements>
+    <fullCompanyName>АО «НТМК»</fullCompanyName>
+    <datePublished>2026-09-20T12:00:00+0300</datePublished>
+    <regionName>Свердловская область</regionName>
+    <geo>
+      <latitude>57.9101</latitude>
+      <longitude>59.9813</longitude>
+    </geo>
+    <educationRequirements>
+      <educationType>Среднее профессиональное образование</educationType>
+    </educationRequirements>
+  </vacancy>
+
+  <!-- 9. Нет <vacancyName>: невалидная запись, должна быть пропущена. -->
+  <vacancy typeof="JobPosting" about="https://opendata.trudvsem.ru/7710538364-vacancy/vacancy.xml#99999999-9999-9999-9999-999999999999">
+    <region rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-regions/regions.xml#6600000000000"></region>
+    <id>99999999-9999-9999-9999-999999999999</id>
+    <stateRegionCode>6600000000000</stateRegionCode>
+    <vacancyName></vacancyName>
+    <salaryMin>10000</salaryMin>
+    <fullCompanyName>ООО «Без названия»</fullCompanyName>
+    <regionName>Свердловская область</regionName>
+  </vacancy>
+
+  <!-- 10. Свердловская область: минимум полей (нет зарплат, geo, образования и отрасли). -->
+  <vacancy typeof="JobPosting" about="https://opendata.trudvsem.ru/7710538364-vacancy/vacancy.xml#aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa">
+    <region rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-regions/regions.xml#6600000000000"></region>
+    <id>aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa</id>
+    <stateRegionCode>6600000000000</stateRegionCode>
+    <vacancyName>Уборщик производственных помещений</vacancyName>
+    <vacancyAddress>Свердловская область, город Каменск-Уральский, улица Кузнецова, 1</vacancyAddress>
+    <changeTime>2025-12-31T23:59:59+0300</changeTime>
+    <fullCompanyName>МУП «Чистота»</fullCompanyName>
+    <regionName>Свердловская область</regionName>
+  </vacancy>
+
+  <!-- 11. Чужой регион: Белгородская область. -->
+  <vacancy typeof="JobPosting" about="https://opendata.trudvsem.ru/7710538364-vacancy/vacancy.xml#bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb">
+    <region rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-regions/regions.xml#3100000000000"></region>
+    <id>bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb</id>
+    <stateRegionCode>3100000000000</stateRegionCode>
+    <vacancyName>Врач-терапевт</vacancyName>
+    <professionalSphereName>Здравоохранение и социальное обеспечение</professionalSphereName>
+    <vacancyAddress>Белгородская область, город Белгород, улица Победы, 1</vacancyAddress>
+    <salaryMin>70000</salaryMin>
+    <fullCompanyName>ОГБУЗ «Городская больница»</fullCompanyName>
+    <regionName>Белгородская область</regionName>
+  </vacancy>
+
+  <!-- 12. Свердловская область: полный набор, высшее образование. -->
+  <vacancy typeof="JobPosting" about="https://opendata.trudvsem.ru/7710538364-vacancy/vacancy.xml#cccccccc-cccc-cccc-cccc-cccccccccccc">
+    <region rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-regions/regions.xml#6600000000000"></region>
+    <id>cccccccc-cccc-cccc-cccc-cccccccccccc</id>
+    <stateRegionCode>6600000000000</stateRegionCode>
+    <vacancyName>Врач-терапевт</vacancyName>
+    <codeProfession>116137</codeProfession>
+    <codeProfessionalSphere>Healthcare</codeProfessionalSphere>
+    <professionalSphereName>Здравоохранение и социальное обеспечение</professionalSphereName>
+    <vacancyAddress>Свердловская область, город Екатеринбург, улица Волгоградская, 5</vacancyAddress>
+    <vacancyAddressHouse>5</vacancyAddressHouse>
+    <salaryMin>80000</salaryMin>
+    <salaryMax>95000</salaryMax>
+    <experienceRequirements>3</experienceRequirements>
+    <datePublished>2026-09-01T08:00:00+0300</datePublished>
+    <fullCompanyName>ГБУЗ СО «ГКБ №40»</fullCompanyName>
+    <regionName>Свердловская область</regionName>
+    <vacancyUrl>https://trudvsem.ru/vacancy/card/cccccccc/cccccccc-cccc-cccc-cccc-cccccccccccc</vacancyUrl>
+    <geo>
+      <latitude>56.84</latitude>
+      <longitude>60.61</longitude>
+    </geo>
+    <educationRequirements>
+      <educationType>Высшее профессиональное образование</educationType>
+    </educationRequirements>
+  </vacancy>
+
+  <!-- 13. Свердловская область: работодатель из <company>, адрес без дома. -->
+  <vacancy typeof="JobPosting" about="https://opendata.trudvsem.ru/7710538364-vacancy/vacancy.xml#dddddddd-dddd-dddd-dddd-dddddddddddd">
+    <region rel="dc:references" resource="https://opendata.trudvsem.ru/7710538364-regions/regions.xml#6600000000000"></region>
+    <id>dddddddd-dddd-dddd-dddd-dddddddddddd</id>
+    <stateRegionCode>6600000000000</stateRegionCode>
+    <vacancyName>Менеджер по персоналу</vacancyName>
+    <professionalSphereName>Управление персоналом</professionalSphereName>
+    <vacancyAddress>Свердловская область, город Первоуральск, улица Ленина</vacancyAddress>
+    <vacancyAddressHouse>5</vacancyAddressHouse>
+    <salary>до 80000</salary>
+    <salaryMin>60000</salaryMin>
+    <experienceRequirements>2</experienceRequirements>
+    <changeTime>2026-02-20T11:45:00+0300</changeTime>
+    <regionName>Свердловская область</regionName>
+    <geo>
+      <latitude>56.9081</latitude>
+      <longitude>59.9423</longitude>
+    </geo>
+    <company>ООО «Ромашка»</company>
+  </vacancy>
+
+</vacancies>

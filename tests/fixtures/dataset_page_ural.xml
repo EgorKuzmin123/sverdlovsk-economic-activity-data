@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Офлайн-фрагмент страницы датасета «Вакансии Уральского федерального округа»
+  (https://opendata.trudvsem.ru/7710538364-vacancy_8).
+
+  Узлы <dataversion> намеренно перемешаны по времени (а у одного отсутствует
+  <created>), чтобы тест проверял именно выбор ПОСЛЕДНЕГО снимка, а не порядок
+  элементов в файле. Самый свежий снимок — 2026-10-16T13:51:26.
+-->
+<meta>
+  <standardversion>http://opendata.gosmonitor.ru/standard/3.0</standardversion>
+  <identifier>7710538364-vacancy_8</identifier>
+  <title>Вакансии Уральского федерального округа из ЕЦП «Работа в России»</title>
+  <description>Данные о вакансиях РФ</description>
+
+  <dataversion>
+    <source>https://opendata.trudvsem.ru/7710538364-vacancy_8/data-20260710T135436-structure-20161130T143000.xml</source>
+    <created>20260710T135436</created>
+    <valid>20260710T135436</valid>
+    <structure>20161130T143000</structure>
+  </dataversion>
+
+  <dataversion>
+    <source>https://opendata.trudvsem.ru/7710538364-vacancy_8/data-20261016T135126-structure-20161130T143000.xml</source>
+    <sourceJson>https://opendata.trudvsem.ru/json/vacancy_8.json</sourceJson>
+    <sourceCsv>https://opendata.trudvsem.ru/csv/vacancy_8.csv</sourceCsv>
+    <created>20261016T135126</created>
+    <provenance>Федеральная служба по труду и занятости</provenance>
+    <valid>20261016T135126</valid>
+    <structure>20161130T143000</structure>
+  </dataversion>
+
+  <dataversion>
+    <!-- Дата берётся из имени файла: <created> отсутствует. -->
+    <source>https://opendata.trudvsem.ru/7710538364-vacancy_8/data-20251201T101010-structure-20161130T143000.xml</source>
+    <structure>20161130T143000</structure>
+  </dataversion>
+
+  <dataversion>
+    <source>https://opendata.trudvsem.ru/7710538364-vacancy_8/data-20260101T090000-structure-20161130T143000.xml</source>
+    <created>20260101T090000</created>
+    <valid>20260101T090000</valid>
+    <structure>20161130T143000</structure>
+  </dataversion>
+</meta>

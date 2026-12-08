@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "trudvsem_dump", "title": "Работа России: официальный XML-дамп",
+      "url": "https://opendata.trudvsem.ru/7710538364-vacancy_8", "domain": "труд",
+      "implementation": "implemented", "format": "XML → CSV / JSONL", "refresh": "снимки портала; обновление по явному запуску",
+      "spatial_resolution": "адрес и координаты объявления, точность неоднородна",
+      "fields": "профессия, работодатель, зарплата, число мест, график, занятость, адрес",
+      "limitations": "полный срез выбранного снимка портала; не весь рынок труда; возможны нули в зарплатах и неточные координаты",
+      "terms": "условия открытых данных портала, требуют проверки перед публикацией",
+      "artifact": "vacancies.csv"
+    },
+    {
+      "id": "trudvsem", "title": "Работа России: API",
+      "url": "https://trudvsem.ru/opendata/api", "domain": "труд", "implementation": "implemented",
+      "format": "JSON", "refresh": "по запросу", "spatial_resolution": "адрес объявления",
+      "fields": "вакансии, зарплаты, адреса, требования", "limitations": "лимиты глубины, нестабильная выдача, партиционирование не гарантирует полноту",
+      "terms": "условия портала", "artifact": "vacancies.csv"
+    },
+    {
+      "id": "geofabrik_pbf", "title": "OpenStreetMap: дамп Geofabrik",
+      "url": "https://download.geofabrik.de/russia.html", "domain": "геометрия; инфраструктура денег и услуг",
+      "implementation": "implemented", "format": "PBF → CSV / Parquet", "refresh": "ежедневный latest; локальный файл сам не обновляется",
+      "spatial_resolution": "точка или представительная точка геометрии",
+      "fields": "OSM ID, тип, координаты, название, адрес, теги",
+      "limitations": "только выбранные теги; неполнота OSM; ближайший город не равен административной принадлежности",
+      "terms": "ODbL 1.0; © OpenStreetMap contributors", "artifact": "infrastructure.csv"
+    },
+    {
+      "id": "osm", "title": "OpenStreetMap: Overpass / OSM API",
+      "url": "https://wiki.openstreetmap.org/wiki/Overpass_API", "domain": "геометрия; инфраструктура",
+      "implementation": "implemented", "format": "JSON / XML", "refresh": "по запросу",
+      "spatial_resolution": "объект OSM", "fields": "точки, геометрия и теги",
+      "limitations": "квоты, тайм-ауты; резервный OSM API покрывает малые рамки городов",
+      "terms": "ODbL 1.0", "artifact": "infrastructure.csv"
+    },
+    {
+      "id": "cbr", "title": "Банк России: справочник кредитных организаций",
+      "url": "https://www.cbr.ru/scripts/XML_bic.asp", "domain": "деньги",
+      "implementation": "implemented", "format": "XML → CSV", "refresh": "по запросу; кэш",
+      "spatial_resolution": "организация; не подтверждает адрес отделения",
+      "fields": "наименование, БИК", "limitations": "совпадение названия не подтверждает существование или статус конкретного отделения",
+      "terms": "условия Банка России", "artifact": "cbr_banks.csv"
+    },
+    {
+      "id": "hh", "title": "HeadHunter API", "url": "https://dev.hh.ru/", "domain": "труд",
+      "implementation": "implemented", "format": "JSON", "refresh": "по запросу",
+      "spatial_resolution": "адрес вакансии при наличии", "fields": "вакансии, зарплаты, профессиональные роли",
+      "limitations": "права приложения, глубина выдачи; профиль региона должен охватывать всю область",
+      "terms": "условия API HeadHunter", "artifact": "vacancies.csv"
+    },
+    {
+      "id": "fns_open_data", "title": "ФНС: открытые данные организаций", "url": "https://www.nalog.gov.ru/opendata/",
+      "domain": "организации; занятость; финансы", "implementation": "candidate", "format": "по паспорту набора",
+      "refresh": "по паспорту набора", "spatial_resolution": "юридическое лицо; адреса подразделений могут отсутствовать",
+      "fields": "идентификаторы организаций, численность и финансовые признаки в доступных наборах",
+      "limitations": "нужно выбрать и проверить конкретные наборы, периоды и ключи объединения",
+      "terms": "проверить лицензию выбранного набора", "artifact": ""
+    },
+    {
+      "id": "rosstat", "title": "Росстат: рынок труда и территориальная статистика", "url": "https://rosstat.gov.ru/labor_market_employment_salaries",
+      "domain": "труд; население", "implementation": "candidate", "format": "таблицы / публикации",
+      "refresh": "по календарю публикаций", "spatial_resolution": "регион / муниципалитет в зависимости от показателя",
+      "fields": "занятость, население, заработная плата", "limitations": "агрегаты нельзя механически приписывать отдельным зданиям",
+      "terms": "проверить условия выбранных таблиц", "artifact": ""
+    },
+    {
+      "id": "regional_reports", "title": "Региональные и корпоративные отчёты", "url": null,
+      "domain": "производство; услуги; мощности", "implementation": "discovery_required", "format": "PDF / HTML / таблицы",
+      "refresh": "по публикациям", "spatial_resolution": "организация / площадка",
+      "fields": "производственные мощности, занятость, адреса", "limitations": "конкретные документы пока не отобраны; возможен последующий разбор LLM",
+      "terms": "проверить для каждого документа", "artifact": ""
+    },
+    {
+      "id": "telegram", "title": "Тематические региональные Telegram-каналы", "url": null,
+      "domain": "труд; услуги; события предприятий", "implementation": "discovery_required", "format": "сообщения",
+      "refresh": "нерегулярно", "spatial_resolution": "зависит от текста сообщения",
+      "fields": "объявления и сведения о предприятиях", "limitations": "каналы пока не отобраны; сведения не проверены; автоматический сбор не реализован",
+      "terms": "проверить доступ и условия выбранных каналов", "artifact": ""
+    }
+  ]
+}
